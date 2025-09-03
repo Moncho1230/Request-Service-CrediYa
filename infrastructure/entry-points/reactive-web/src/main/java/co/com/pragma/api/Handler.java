@@ -1,10 +1,7 @@
 package co.com.pragma.api;
-
 import co.com.pragma.api.dto.LoanApplicationRequestDto;
-import co.com.pragma.api.dto.LoanApplicationResponseDto;
 import co.com.pragma.api.exceptions.ValidationWebException;
 import co.com.pragma.api.mapper.LoanApplicationDtoMapper;
-import co.com.pragma.model.loanapplication.LoanApplication;
 import co.com.pragma.usecase.loanapplication.LoanApplicationUseCase;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validator;
