@@ -9,10 +9,19 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
 
+/**
+ * Handler global para excepciones en la capa web reactiva.
+ */
 @ControllerAdvice
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class GlobalExceptionHandler {
 
+    /**
+     * Maneja excepciones de validación y retorna un error 400 en formato JSON.
+     * @param ex excepción de validación
+     * @param exchange contexto de la petición web
+     * @return respuesta reactiva con el error
+     */
     @ExceptionHandler(ValidationWebException.class)
     public Mono<Void> handleValidationWebException(ValidationWebException ex, ServerWebExchange exchange) {
         exchange.getResponse().setStatusCode(HttpStatus.BAD_REQUEST);
@@ -21,6 +30,4 @@ public class GlobalExceptionHandler {
         byte[] bytes = body.getBytes();
         return exchange.getResponse().writeWith(Mono.just(exchange.getResponse().bufferFactory().wrap(bytes)));
     }
-
-    
 }

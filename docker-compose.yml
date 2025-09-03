@@ -1,7 +1,6 @@
 services:
   postgres17_db:
     image: postgres:17
-    container_name: postgres17_db
     restart: unless-stopped
     environment:
       POSTGRES_DB: "loan_application"
@@ -10,7 +9,7 @@ services:
     ports:
       - "5434:5432"
     volumes:
-      - postgres17_db_data:/var/lib/postgresql/data
+      - solicitudes_pg:/var/lib/postgresql/data
 
   pgadmin4:
     image: dpage/pgadmin4
@@ -25,4 +24,4 @@ services:
       - postgres17_db
 
 volumes:
-  postgres17_db_data:
+  solicitudes_pg:

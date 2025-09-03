@@ -12,6 +12,9 @@ import reactor.core.publisher.Mono;
 
 import java.util.regex.Pattern;
 
+/**
+ * Caso de uso para la creación de solicitudes de préstamo.
+ */
 @RequiredArgsConstructor
 public class LoanApplicationUseCase {
 
@@ -22,6 +25,11 @@ public class LoanApplicationUseCase {
     private static final String DEFAULT_STATE_ID = "1";
     private static final Pattern EMAIL_PATTERN = Pattern.compile("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$");
 
+    /**
+     * Crea una nueva solicitud de préstamo de forma reactiva y transaccional.
+     * @param loanApplication solicitud a crear
+     * @return Mono con la solicitud creada
+     */
     public Mono<LoanApplication> createLoanApplication(LoanApplication loanApplication) {
         return validate(loanApplication)
                 .flatMap(validApplication ->
@@ -39,6 +47,11 @@ public class LoanApplicationUseCase {
                 );
     }
 
+    /**
+     * Valida los campos de la solicitud de préstamo.
+     * @param loanApplication solicitud a validar
+     * @return Mono con la solicitud válida o error si no cumple las reglas
+     */
     private Mono<LoanApplication> validate(LoanApplication loanApplication) {
         return Mono.just(loanApplication)
                 .filter(app -> app.getId_client() != null && !app.getId_client().isEmpty())

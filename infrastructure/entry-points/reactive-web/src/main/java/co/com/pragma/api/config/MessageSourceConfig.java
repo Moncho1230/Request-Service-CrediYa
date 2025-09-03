@@ -5,6 +5,9 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.support.ReloadableResourceBundleMessageSource;
 
+/**
+ * Configuración para la internacionalización de mensajes de error.
+ */
 @Configuration
 public class MessageSourceConfig {
 

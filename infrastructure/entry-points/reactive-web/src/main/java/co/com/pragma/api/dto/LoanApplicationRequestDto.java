@@ -18,6 +18,9 @@ public class LoanApplicationRequestDto {
     @Email(message = "{loanapplication.email.invalid}")
     private String email;
 
+    @NotBlank(message = "{loanapplication.idClient.required}")
+    private String idLoanType;
+
     @NotBlank(message = "{loanapplication.loanType.required}")
     private String nameLoanType;
 }

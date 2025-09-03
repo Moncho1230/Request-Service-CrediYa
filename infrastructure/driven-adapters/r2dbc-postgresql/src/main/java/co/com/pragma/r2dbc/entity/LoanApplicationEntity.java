@@ -21,4 +21,5 @@ public class LoanApplicationEntity {
     private String email;
     private String idState;
     private String idLoanType;
+    private String nameLoanType;
 }

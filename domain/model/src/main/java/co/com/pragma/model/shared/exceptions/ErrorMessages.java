@@ -1,5 +1,8 @@
 package co.com.pragma.model.shared.exceptions;
 
+/**
+ * Mensajes de error centralizados para validaciones de dominio.
+ */
 public class ErrorMessages {
     public static final String CLIENT_ID_REQUIRED = "El id del cliente es obligatorio";
     public static final String AMOUNT_REQUIRED = "El monto es obligatorio";

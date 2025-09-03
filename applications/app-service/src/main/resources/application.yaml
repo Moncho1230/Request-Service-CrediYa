@@ -1,16 +1,23 @@
 server:
-  port: 8080
+  port: 8082  # <-- puerto propio del microservicio de solicitudes
+
 spring:
   application:
-    name: "crediya_auth"
+    name: "crediya_loans"
   devtools:
     add-properties: false
   h2:
     console:
-      enabled: true
-      path: "/h2"
+      enabled: false
   profiles:
     include: null
+
+  # R2DBC estándar (Spring Boot)
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5434/loan_application
+    username: postgres
+    password: "1234"
+
 management:
   endpoints:
     web:
@@ -20,16 +27,20 @@ management:
     health:
       probes:
         enabled: true
+
 cors:
-  allowed-origins: "http://localhost:4200,http://localhost:8080"
+  allowed-origins: "http://localhost:4200,http://localhost:8082"
+
 routes:
   paths:
     loans: "/api/v1/loan_app"
+
+
 adapters:
   r2dbc:
     host: "localhost"
     port: 5434
-    database: "loan_application_db"
+    database: "loan_application"
     schema: "public"
     username: "postgres"
     password: "1234"

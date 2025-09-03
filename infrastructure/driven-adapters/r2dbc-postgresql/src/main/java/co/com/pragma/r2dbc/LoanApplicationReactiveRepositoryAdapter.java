@@ -6,15 +6,17 @@ import co.com.pragma.r2dbc.helper.ReactiveAdapterOperations;
 import org.reactivecommons.utils.ObjectMapper;
 import org.springframework.stereotype.Repository;
 
+/**
+ * Adapter reactivo para operaciones de persistencia de LoanApplication.
+ */
 @Repository
 public class LoanApplicationReactiveRepositoryAdapter extends ReactiveAdapterOperations<
         LoanApplication,
         LoanApplicationEntity,
-    String,
+        String,
         LoanApplicationReactiveRepository
 >  {
     public LoanApplicationReactiveRepositoryAdapter(LoanApplicationReactiveRepository repository, ObjectMapper mapper) {
         super(repository, mapper, d -> mapper.map(d, LoanApplication.class));
     }
-
 }

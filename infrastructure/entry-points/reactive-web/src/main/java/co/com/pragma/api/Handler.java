@@ -1,4 +1,5 @@
 package co.com.pragma.api;
+
 import co.com.pragma.api.dto.LoanApplicationRequestDto;
 import co.com.pragma.api.exceptions.ValidationWebException;
 import co.com.pragma.api.mapper.LoanApplicationDtoMapper;
@@ -15,6 +16,9 @@ import reactor.core.publisher.Mono;
 import java.net.URI;
 import java.util.Set;
 
+/**
+ * Handler reactivo para operaciones sobre solicitudes de préstamo.
+ */
 @Component
 @RequiredArgsConstructor
 public class Handler {
@@ -22,6 +26,11 @@ public class Handler {
     private final LoanApplicationDtoMapper mapper;
     private final Validator validator;
 
+    /**
+     * Endpoint reactivo para crear una solicitud de préstamo.
+     * @param serverRequest petición HTTP
+     * @return respuesta HTTP con la solicitud creada o error de validación
+     */
     public Mono<ServerResponse> createLoanApplication(ServerRequest serverRequest) {
         return serverRequest.bodyToMono(LoanApplicationRequestDto.class)
                 .switchIfEmpty(Mono.error(new IllegalArgumentException("loanapplication.not_found")))
@@ -34,6 +43,11 @@ public class Handler {
                         .bodyValue(dto));
     }
 
+    /**
+     * Valida el DTO de entrada usando Jakarta Validator.
+     * @param dto DTO a validar
+     * @return Mono con el DTO válido o error si hay violaciones
+     */
     private Mono<LoanApplicationRequestDto> validate(LoanApplicationRequestDto dto) {
         return Mono.fromSupplier(() -> validator.validate(dto))
                 .filter(Set::isEmpty)
