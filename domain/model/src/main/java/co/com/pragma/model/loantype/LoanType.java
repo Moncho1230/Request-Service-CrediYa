@@ -12,7 +12,7 @@ import lombok.Setter;
 @Builder(toBuilder = true)
 public class LoanType {
 
-    private String id;
+    private Integer id;
     private String name;
     private Integer min_amount;
     private Integer max_amount;

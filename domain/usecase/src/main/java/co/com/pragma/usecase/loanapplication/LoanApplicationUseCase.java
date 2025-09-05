@@ -6,6 +6,7 @@ import co.com.pragma.model.loantype.gateways.LoanTypeRepository;
 import co.com.pragma.model.shared.gateway.TransactionalOperatorGateway;
 import co.com.pragma.model.shared.exceptions.ValidationException;
 import co.com.pragma.model.shared.exceptions.ErrorMessages;
+import co.com.pragma.model.shared.exceptions.NotFoundException;
 import co.com.pragma.model.shared.exceptions.AmountValidator;
 import lombok.RequiredArgsConstructor;
 import reactor.core.publisher.Mono;
@@ -22,7 +23,7 @@ public class LoanApplicationUseCase {
     private final LoanTypeRepository loanTypeRepository;
     private final TransactionalOperatorGateway transactionalOperatorGateway;
 
-    private static final String DEFAULT_STATE_ID = "1";
+    private static final Integer DEFAULT_STATE_ID = 1;
     private static final Pattern EMAIL_PATTERN = Pattern.compile("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$");
 
     /**
@@ -33,12 +34,12 @@ public class LoanApplicationUseCase {
     public Mono<LoanApplication> createLoanApplication(LoanApplication loanApplication) {
         return validate(loanApplication)
                 .flatMap(validApplication ->
-                        loanTypeRepository.findByName(validApplication.getName_loan_type())
-                                .switchIfEmpty(Mono.error(new ValidationException(ErrorMessages.LOAN_TYPE_NOT_FOUND)))
+                        loanTypeRepository.findByName(validApplication.getNameLoanType())
+                                .switchIfEmpty(Mono.error(new NotFoundException(ErrorMessages.LOAN_TYPE_NOT_FOUND)))
                                 .then(Mono.just(validApplication))
                 )
                 .map(validApplication -> validApplication.toBuilder()
-                        .id_state(DEFAULT_STATE_ID)
+                        .idState(DEFAULT_STATE_ID)
                         .build())
                 .flatMap(applicationToSave ->
                         transactionalOperatorGateway.executeTransactional(() ->
@@ -54,19 +55,19 @@ public class LoanApplicationUseCase {
      */
     private Mono<LoanApplication> validate(LoanApplication loanApplication) {
         return Mono.just(loanApplication)
-                .filter(app -> app.getId_client() != null && !app.getId_client().isEmpty())
+                .filter(app -> app.getIdClient() != null && !app.getIdClient().isEmpty())
                 .switchIfEmpty(Mono.error(new ValidationException(ErrorMessages.CLIENT_ID_REQUIRED)))
-                .filter(app -> app.getAmount() != null && !app.getAmount().isEmpty())
+                .filter(app -> app.getAmount() != null)
                 .switchIfEmpty(Mono.error(new ValidationException(ErrorMessages.AMOUNT_REQUIRED)))
-                .filter(app -> AmountValidator.isValid(app.getAmount()))
+                .filter(app -> AmountValidator.isValid(String.valueOf(app.getAmount())))
                 .switchIfEmpty(Mono.error(new ValidationException(ErrorMessages.AMOUNT_INVALID)))
-                .filter(app -> app.getLoan_term() != null && !app.getLoan_term().isEmpty())
+                .filter(app -> app.getLoanTerm() != null && !app.getLoanTerm().isEmpty())
                 .switchIfEmpty(Mono.error(new ValidationException(ErrorMessages.LOAN_TERM_REQUIRED)))
                 .filter(app -> app.getEmail() != null && !app.getEmail().isEmpty())
                 .switchIfEmpty(Mono.error(new ValidationException(ErrorMessages.EMAIL_REQUIRED)))
                 .filter(app -> EMAIL_PATTERN.matcher(app.getEmail()).matches())
                 .switchIfEmpty(Mono.error(new ValidationException(ErrorMessages.EMAIL_INVALID)))
-                .filter(app -> app.getName_loan_type() != null && !app.getName_loan_type().isEmpty())
+                .filter(app -> app.getNameLoanType() != null && !app.getNameLoanType().isEmpty())
                 .switchIfEmpty(Mono.error(new ValidationException(ErrorMessages.LOAN_TYPE_REQUIRED)));
     }
 }

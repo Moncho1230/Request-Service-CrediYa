@@ -1,14 +1,16 @@
 package co.com.pragma.api.dto;
 
 import lombok.Data;
+import java.math.BigDecimal;
 
 @Data
 public class LoanApplicationResponseDto {
-    private String id;
+    private Integer id;
     private String idClient;
-    private String amount;
+    private BigDecimal amount;
     private String loanTerm;
     private String email;
-    private String idState;
+    private Integer idState;
+    private Integer idLoanType;
     private String nameLoanType;
 }

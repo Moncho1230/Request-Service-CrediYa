@@ -1,6 +1,7 @@
 package co.com.pragma.api;
 
 import co.com.pragma.api.config.LoanApplicationPath;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.reactive.function.server.RouterFunction;
@@ -12,9 +13,10 @@ import static org.springframework.web.reactive.function.server.RouterFunctions.r
  * Configuración de rutas para los endpoints reactivos de LoanApplication.
  */
 @Configuration
+@RequiredArgsConstructor
 public class RouterRest {
     private Handler handler;
-    private LoanApplicationPath loanApplicationPath;
+    private final LoanApplicationPath loanApplicationPath;
 
     /**
      * Define la función de ruteo para la creación de solicitudes de préstamo.
