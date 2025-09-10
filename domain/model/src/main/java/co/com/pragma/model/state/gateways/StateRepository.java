@@ -4,5 +4,5 @@ import co.com.pragma.model.state.State;
 import reactor.core.publisher.Mono;
 
 public interface StateRepository {
-    Mono<State> findById(String id);
+    Mono<State> save(State state);
 }

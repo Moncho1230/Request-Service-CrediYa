@@ -5,12 +5,8 @@ import co.com.pragma.model.loanapplication.gateways.LoanApplicationRepository;
 import co.com.pragma.model.loantype.LoanType;
 import co.com.pragma.model.loantype.gateways.LoanTypeRepository;
 import co.com.pragma.model.shared.gateway.TransactionalOperatorGateway;
-import co.com.pragma.model.shared.exceptions.ValidationException;
-import co.com.pragma.model.shared.exceptions.NotFoundException;
-import co.com.pragma.model.shared.exceptions.ErrorMessages;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;
 

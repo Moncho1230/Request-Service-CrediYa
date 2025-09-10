@@ -8,6 +8,8 @@ import lombok.Setter;
 import lombok.ToString;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.UUID;
 
 /**
  * Modelo de dominio que representa una solicitud de préstamo.
@@ -19,12 +21,11 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 @Builder(toBuilder = true)
 public class LoanApplication {
-    private Integer id;
-    private String idClient;
-    private BigDecimal amount;
-    private String loanTerm;
+    private UUID id;
+    private String document;
+    private Integer amount;
+    private LocalDate loanTerm;
     private String email;
-    private Integer idState;
-    private Integer idLoanType;
-    private String nameLoanType;
+    private UUID idState;
+    private UUID idLoanType;
 }

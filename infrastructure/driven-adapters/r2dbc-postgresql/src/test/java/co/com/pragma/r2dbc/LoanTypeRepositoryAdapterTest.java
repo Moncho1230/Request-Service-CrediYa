@@ -1,7 +1,9 @@
 package co.com.pragma.r2dbc;
 
 import co.com.pragma.model.loantype.LoanType;
-import co.com.pragma.r2dbc.entity.LoanTypeEntity;
+import co.com.pragma.r2dbc.loantype.entity.LoanTypeEntity;
+import co.com.pragma.r2dbc.loantype.LoanTypeReactiveRepository;
+import co.com.pragma.r2dbc.loantype.LoanTypeReactiveRepositoryAdapter;
 import org.junit.jupiter.api.Test;
 import org.reactivecommons.utils.ObjectMapper;
 import reactor.core.publisher.Mono;
