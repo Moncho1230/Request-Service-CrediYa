@@ -33,14 +33,13 @@ cors:
 
 routes:
   paths:
-    applications:
-      applications: "/api/v1/solicitudes"
+    loans: "/api/v1/solicitudes"
     auth-microservice:
-      baseUrl: "http://localhost:8080"
+      baseUrl: "http://localhost:8081"
       users:
         existsByDocumentAndEmail: "/api/v1/usuarios/exists"
       auth:
-        isSameEmailAsToken: "/api/v1/auth/same-email"
+        isEmailEqualToToken: "/api/v1/auth/equal-email"
 
 adapters:
   r2dbc:

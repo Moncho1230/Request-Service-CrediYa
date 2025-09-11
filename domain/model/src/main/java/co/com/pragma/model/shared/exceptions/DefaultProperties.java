@@ -5,7 +5,7 @@ import lombok.Getter;
 
 @Getter
 public enum DefaultProperties {
-    INITIAL_STATE_NAME("Invalid credentials");
+    INITIAL_STATE_NAME("Pendiente de revisión");
 
     private final String property;
 

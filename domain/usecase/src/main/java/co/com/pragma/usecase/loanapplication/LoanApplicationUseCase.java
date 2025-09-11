@@ -30,7 +30,7 @@ public class    LoanApplicationUseCase {
                 authGateway.isEmailEqualToToken(userEmail, authHeader)
                         .filter(Boolean::booleanValue)
                         .switchIfEmpty(Mono.error(new BusinessException(BusinessErrorCode.UNAUTHORIZED_LOAN_CREATION)))
-                        .flatMap(exists -> userGateway.existsByEmailAndDocument(userDocument, userEmail, authHeader))
+                        .flatMap(exists -> userGateway.existsByEmailAndDocument(userEmail, userDocument, authHeader))
                         .filter(Boolean::booleanValue)
                         .switchIfEmpty(Mono.error(new BusinessException(BusinessErrorCode.USER_NOT_FOUND)))
                         .flatMap(exists -> loanTypeRepository.findByName(typeLoanName))

@@ -15,7 +15,7 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Table("loan_type")
+@Table("loan_types")
 public class LoanTypeEntity {
     @Id
     @Column("id")

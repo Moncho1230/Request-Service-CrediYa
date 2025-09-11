@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS public.states
 CREATE TABLE IF NOT EXISTS public.loanapps
 (
     id uuid NOT NULL DEFAULT gen_random_uuid(),
-    mount integer NOT NULL,
+    amount integer NOT NULL,
     loan_term date NOT NULL,
     email character varying COLLATE pg_catalog."default",
     document character varying COLLATE pg_catalog."default" NOT NULL,

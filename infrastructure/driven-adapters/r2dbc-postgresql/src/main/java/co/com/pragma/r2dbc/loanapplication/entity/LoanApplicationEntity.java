@@ -8,13 +8,14 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Table;
 import org.springframework.data.relational.core.mapping.Column;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.UUID;
 
 @Setter
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
-@Table("loan_application")
+@Table("loanapps")
 public class LoanApplicationEntity {
     @Id
     @Column("id")
@@ -27,15 +28,15 @@ public class LoanApplicationEntity {
     private Integer amount;
 
     @Column("loan_term")
-    private String loanTerm;
+    private LocalDate loanTerm;
 
     @Column("email")
     private String email;
 
     @Column("id_state")
-    private Integer idState;
+    private UUID idState;
 
     @Column("id_loan_type")
-    private Integer idLoanType;
+    private UUID idLoanType;
 
 }
