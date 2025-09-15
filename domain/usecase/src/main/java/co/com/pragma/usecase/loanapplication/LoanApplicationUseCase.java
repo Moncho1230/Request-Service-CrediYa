@@ -1,7 +1,12 @@
 package co.com.pragma.usecase.loanapplication;
 
+import co.com.pragma.model.auth.Role;
+import co.com.pragma.model.dto.PaginationParams;
+import co.com.pragma.model.dto.PaginationResponse;
 import co.com.pragma.model.exception.BusinessException;
 import co.com.pragma.model.loanapplication.LoanApplication;
+import co.com.pragma.model.loanapplication.dto.ApplicationDetails;
+import co.com.pragma.model.loanapplication.dto.ApplicationFilter;
 import co.com.pragma.model.loanapplication.gateways.LoanApplicationRepository;
 import co.com.pragma.model.loantype.gateways.LoanTypeRepository;
 import co.com.pragma.model.shared.exceptions.BusinessErrorCode;
@@ -43,5 +48,11 @@ public class    LoanApplicationUseCase {
                         })
                         .flatMap(loanApplicationRepository::save);
 
+    }
+    public Mono<PaginationResponse<ApplicationDetails>> findByFilter(ApplicationFilter applicationFilter, PaginationParams paginationParams, String authHeader){
+        return authGateway.getRoleByAuthHeaderToken(authHeader)
+                .filter(email -> !email.isEmpty() || !email.equals(Role.ADVISOR.getValue()))
+                .flatMap(x -> loanApplicationRepository.findByFilter(applicationFilter, paginationParams))
+                .switchIfEmpty(Mono.error(new BusinessException(BusinessErrorCode.UNAUTHORIZED_LOAN_CREATION)));
     }
 }

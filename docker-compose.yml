@@ -1,0 +1,45 @@
+version: "3.9"
+
+networks:
+  backend:
+    name: crediya_net         # misma red externa
+    external: true
+
+volumes:
+  loans_pg:
+
+services:
+  postgres-loans:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: loan_application
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "1234"
+    ports:
+      - "5434:5432"            # opcional, para acceder desde host
+    volumes:
+      - loans_pg:/var/lib/postgresql/data
+    networks: [backend]
+    container_name: postgres-loans
+
+  loans-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: crediya/loans-service:local
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SERVER_PORT: 8082
+      SPRING_R2DBC_URL: r2dbc:postgresql://postgres-loans:5432/loan_application
+      SPRING_R2DBC_USERNAME: postgres
+      SPRING_R2DBC_PASSWORD: "1234"
+      CORS_ALLOWED_ORIGINS: "http://localhost:4200,http://localhost:8082"
+      # clave: apúntale al nombre del contenedor de auth en la MISMA red
+      AUTH_BASE_URL: http://auth-service:8081
+    ports:
+      - "8082:8082"
+    depends_on:
+      - postgres-loans
+    networks: [backend]
+    container_name: loans-service
