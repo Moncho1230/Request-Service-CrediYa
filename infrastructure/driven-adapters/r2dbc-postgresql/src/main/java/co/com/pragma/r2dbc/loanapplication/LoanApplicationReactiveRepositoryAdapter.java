@@ -57,14 +57,14 @@ public class LoanApplicationReactiveRepositoryAdapter extends ReactiveAdapterOpe
 
         String dataQuery = """
                 SELECT s.email,
-                       s.amount,
+                       s.mount,
                        s.loan_term,
                        t.name AS loan_type,
                        t.interest_rate,
                        e.name AS loan_state,
                        (t.interest_rate / 100) * s.mount AS monthly_amount
                 """ + baseQuery + " LIMIT :limit OFFSET :offset";
-
+        System.out.println(dataQuery);
         Mono<Long> totalValues = databaseClient.sql(countQuery)
                 .map((row, meta) -> row.get("total", Long.class))
                 .one();
